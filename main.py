@@ -33,7 +33,7 @@ def ExtractAgencyID(ResourceID, Agency):
 
 def AssignCID(Events):
     Events["Time Diff"] = Events.sort_values(["time"])["time"].diff()
-    Events["Helper"] = Events.sort_values(["time"])["Time Diff"] < "00:02:00Z"
+    Events["Helper"] = Events.sort_values(["time"])["Time Diff"] < "00:04:00Z"
 
     cid = 13700409
     for index, row in Events.sort_values(["time"]).iterrows():
@@ -52,7 +52,7 @@ def AssignCID(Events):
 def main():
     # We want this features about any earthquake only.
     # Define the column names and their corresponding data types
-    Attributes = {
+    dTypes = {
         "eid": pandas.Series(dtype="string"),
         "agency": pandas.Series(dtype="string"),
         "agency_id": pandas.Series(dtype="string"),
@@ -64,7 +64,7 @@ def main():
         "magnitude_type": pandas.Series(dtype="string"),
         "cid": pandas.Series(dtype="int64"),
     }
-    Events = pandas.DataFrame(Attributes)
+    Events = pandas.DataFrame(dTypes)
 
     AgencyList = ["USGS", "EMSC", "GFZ", "ISC"]
 
@@ -100,6 +100,7 @@ def main():
         "Events.csv", date_format="%Y-%m-%dT%H:%M:%S", index=False
     )
     Events[~Events["cid"].isna()][["cid", "eid"]].to_csv("Confirmed.csv", index=False)
+    Events.to_pickle("Events.pkl")
 
 
 if __name__ == "__main__":

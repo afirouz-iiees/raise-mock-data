@@ -1,0 +1,3 @@
+curl 'http://irsc.ut.ac.ir/bulletin.php' -X POST --data-raw 'start_Y=&start_M=&start_D=&start_H=&end_Y=2024&end_M=11&end_D=01&end_H=&min_lat=&max_lat=&min_lon=&max_lon=&min_dep=&max_dep=&min_mag=&max_mag=&min_AzimuthGap=&max_AzimuthGap=&action=Search' -o IRSC.html
+
+curl 'http://epp.iiees.ac.ir/recentevents' -X POST  --data-raw 'txtDate1=&txtDate2=2004%2F01%2F01&txtHour1=&txtHour2=&txtDepth1=&txtDepth2=&txtM1=&txtM2=&txtReference=&comboOrder=ORIGIN_TIME&ddlOrderType=Asc&SearchType=rdibtnSquare&txtLat1=&txtLat2=&txtLon1=&txtLon2=&txtRadius=&CentreType=rdibtnCity&ddlCity=&txtCentreLat=&txtCentreLon=&btnSubmit=Submit' -o IIEES.html
