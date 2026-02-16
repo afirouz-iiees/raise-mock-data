@@ -1,0 +1,16 @@
+ISC
+http://www.isc.ac.uk/cgi-bin/web-db-run?event_id=<Agency ID>
+
+USGS
+https://earthquake.usgs.gov/earthquakes/eventpage/<Agency ID>
+
+EMSC
+https://www.seismicportal.eu/eventdetails.html?unid=<Agency ID>
+
+GFZ
+https://geofon.gfz.de/eqinfo/event.php?id=<Agency ID>
+
+IRSC
+http://irsc.ut.ac.ir/newsview.php?&network=earth_ismc__&eventid=<Agency ID>
+
+IIEES
