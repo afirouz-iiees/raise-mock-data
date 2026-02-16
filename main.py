@@ -96,8 +96,10 @@ def main():
 
     Events["time"] = pandas.to_datetime(Events["time"])
     Events = AssignCID(Events)
-    print(Events)
-    Events.to_csv("Earthquakes.csv", date_format="%Y-%m-%dT%H:%M:%S", index=False)
+    Events.drop(columns=["cid"]).to_csv(
+        "Events.csv", date_format="%Y-%m-%dT%H:%M:%S", index=False
+    )
+    Events[~Events["cid"].isna()][["cid", "eid"]].to_csv("Confirmed.csv", index=False)
 
 
 if __name__ == "__main__":
