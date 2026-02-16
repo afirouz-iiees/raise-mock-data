@@ -35,7 +35,6 @@ def AssignCID(Events):
     Events["Time Diff"] = Events.sort_values(["time"])["time"].diff()
     Events["Helper"] = Events.sort_values(["time"])["Time Diff"] < "00:02:00Z"
 
-    Events["cid"] = 0
     cid = 13700409
     for index, row in Events.sort_values(["time"]).iterrows():
         if row["Helper"]:
@@ -44,24 +43,28 @@ def AssignCID(Events):
         else:
             Events.at[index, "cid"] = cid
 
+    Events.loc[~Events["cid"].duplicated(keep=False), "cid"] = None
+    Events["cid"] = Events["cid"].astype("Int64")
     Events = Events.drop(["Helper", "Time Diff"], axis=1)
     return Events
 
 
 def main():
     # We want this features about any earthquake only.
-    Attributes = [
-        "eid",
-        "agency",
-        "agency_id",
-        "time",
-        "longitude",
-        "latitude",
-        "depth",
-        "magnitude",
-        "magnitude_type",
-    ]
-    Events = pandas.DataFrame(columns=Attributes)
+    # Define the column names and their corresponding data types
+    Attributes = {
+        "eid": pandas.Series(dtype="string"),
+        "agency": pandas.Series(dtype="string"),
+        "agency_id": pandas.Series(dtype="string"),
+        "time": pandas.Series(dtype="string"),
+        "longitude": pandas.Series(dtype="float64"),
+        "latitude": pandas.Series(dtype="float64"),
+        "depth": pandas.Series(dtype="float64"),
+        "magnitude": pandas.Series(dtype="float64"),
+        "magnitude_type": pandas.Series(dtype="string"),
+        "cid": pandas.Series(dtype="int64"),
+    }
+    Events = pandas.DataFrame(Attributes)
 
     AgencyList = ["USGS", "EMSC", "GFZ", "ISC"]
 
@@ -85,7 +88,7 @@ def main():
                 "depth": Event.origins[0].depth / 1000,
                 "time": str(Event.origins[0].time),
                 "magnitude": Event.magnitudes[0].mag,
-                "magnitude_type": Event.magnitudes[0].magnitude_type,
+                "magnitude_type": str(Event.magnitudes[0].magnitude_type),
                 "agency_id": ExtractAgencyID(str(Event.resource_id), Agency),
                 "agency": Agency,
             }
@@ -94,7 +97,7 @@ def main():
     Events["time"] = pandas.to_datetime(Events["time"])
     Events = AssignCID(Events)
     print(Events)
-    Events.to_csv("Earthquakes.csv", index=False)
+    Events.to_csv("Earthquakes.csv", date_format="%Y-%m-%dT%H:%M:%S", index=False)
 
 
 if __name__ == "__main__":
